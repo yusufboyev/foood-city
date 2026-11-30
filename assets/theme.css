@@ -1,0 +1,11 @@
+/* ===== FOOOD CITY — qo'shimcha aksentlar (sayt va admin) ===== */
+:root{--bg:#fff5f3;--bg2:#ffe9e6;--card:#ffffff;--orange:#e60023;--yellow:#ffd23f;--cream:#23101a;--muted:#8a6b76;--border:#f3dfe3;
+ --fire:linear-gradient(90deg,#e60023,#ff1e3c,#ffd23f,#ff1e3c,#e60023)}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(230,0,35,.08),transparent 60%) fixed,var(--bg)}
+@keyframes fireflow{to{background-position:200% 0}}
+.btn{background:var(--fire);background-size:200% 100%;animation:fireflow 4s linear infinite;color:#fff;font-weight:800}
+.btn:hover{box-shadow:0 12px 30px rgba(230,0,35,.5)}
+.btn-outline{background:transparent;animation:none;border-color:var(--orange);color:var(--orange)}
+.btn-outline:hover{background:var(--orange);color:#fff}
+.logo span,.hero2 h1 span,.section-title span{background:var(--fire);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:fireflow 4s linear infinite}
+.checkbox-row input{width:22px;height:22px;accent-color:var(--orange)}
