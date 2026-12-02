@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body class="admin-body">
     <header class="admin-header">
-        <div class="nav"><a href="dashboard.php" class="logo">FOOOD <span>ADMIN</span></a><a class="btn-logout" href="dashboard.php">← Orqaga</a></div>
+        <div class="nav"><a href="dashboard.php" class="logo"><img class="logo-img" src="../uploads/logo.jpg" alt="FOOOD CITY" width="40" height="40">FOOOD <span>ADMIN</span></a><a class="btn-logout" href="dashboard.php">← Orqaga</a></div>
     </header>
     <div class="admin-container">
         <form class="form-card" method="post" enctype="multipart/form-data">

@@ -50,6 +50,8 @@ input, textarea, select, button { font-family: inherit; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
 .logo { font-size: 1.22rem; font-weight: 900; letter-spacing: .14em; color: var(--ink); }
+.logo { display:flex; align-items:center; gap:10px; }
+.logo-img { width:38px; height:38px; border-radius:50%; object-fit:cover; border:1px solid var(--border2); }
 .logo span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .admin-header .nav > div { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .admin-badge { color: var(--muted); font-size: .88rem; margin-right: 4px; }

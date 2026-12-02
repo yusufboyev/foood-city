@@ -2,7 +2,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <span class="logo-badge"><span><b>FOOOD<br>CITY</b><i>🍔</i></span></span>
+          <img class="logo-img" src="uploads/logo.jpg" alt="FOOOD CITY" width="44" height="44">
           <b>FOOOD CITY</b>
         </div>
         <p>Xonqadagi olovli burgerlar. Har bir buyurtma siz kelganda yangi tayyorlanadi.</p>

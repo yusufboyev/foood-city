@@ -34,7 +34,7 @@ $tel = preg_replace('/[^+\d]/', '', SHOP_PHONE);
 
   <header class="hud site-header">
     <a class="logo" href="index.php" aria-label="FOOOD CITY bosh sahifa">
-      <span class="logo-badge"><span><b>FOOOD<br>CITY</b><i>🍔</i></span></span>
+      <img class="logo-img" src="uploads/logo.jpg" alt="FOOOD CITY" width="46" height="46">
       <span class="logo-txt"><b>FOOOD CITY</b><span>Burger • Xonqa</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Menyu">☰</button>

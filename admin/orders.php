@@ -40,7 +40,7 @@ function act_form(int $id, string $action, string $label, string $class, string 
 </head>
 <body class="admin-body">
 <header class="admin-header">
-  <div class="nav"><a href="dashboard.php" class="logo">FOOOD <span>ADMIN</span></a><a class="btn-logout" href="dashboard.php">← Mahsulotlar</a></div>
+  <div class="nav"><a href="dashboard.php" class="logo"><img class="logo-img" src="../uploads/logo.jpg" alt="FOOOD CITY" width="40" height="40">FOOOD <span>ADMIN</span></a><a class="btn-logout" href="dashboard.php">← Mahsulotlar</a></div>
 </header>
 <div class="admin-container">
   <div class="admin-top">
