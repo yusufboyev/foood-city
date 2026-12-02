@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/config/db.php';
-$pageTitle = SHOP_NAME . ' – Xonqadagi olovli burgerlar 🍔';
+$pageTitle = SHOP_NAME . ' – Xonqadagi olovli burgerlar';
 $active = 'home';
 
 $live = products_all(true);

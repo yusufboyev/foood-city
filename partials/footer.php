@@ -5,7 +5,7 @@
           <img class="logo-img" src="uploads/logo.jpg" alt="FOOOD CITY" width="44" height="44">
           <b>FOOOD CITY</b>
         </div>
-        <p><img class="logo-img" src="uploads/logo.jpg" alt="FOOOD CITY" width="36" height="36" style="display:inline-block;vertical-align:middle;margin-right:8px;border-radius:50%"> Xonqadagi olovli burgerlar 🍔. Har bir buyurtma siz kelganda yangi tayyorlanadi.</p>
+        <p><img class="logo-img" src="uploads/logo.jpg" alt="FOOOD CITY" width="36" height="36" style="display:inline-block;vertical-align:middle;margin-right:8px;border-radius:50%"> Xonqadagi olovli burgerlar. Har bir buyurtma siz kelganda yangi tayyorlanadi.</p>
         <p style="margin-top:10px"><a href="<?= e(SHOP_INSTAGRAM) ?>" target="_blank" rel="noopener">📸 @fooodcity_official</a></p>
       </div>
       <div>
