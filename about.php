@@ -8,7 +8,7 @@ require __DIR__ . '/partials/header.php';
   <section id="ch-about" style="padding-top:44px">
     <span class="tag">Oshxonamiz</span>
     <h1 class="section-title" style="margin-top:14px">Biz <span>haqimizda</span></h1>
-    <p class="lead" style="max-width:62ch;color:var(--muted);font-size:1.08rem">FOOOD CITY — bu oʻzgacha taʼm. Goʻsht qizigan tovada ezib pishiriladi, shuning uchun chetlari qirmizi va mazali boʻladi. Har kuni <b style="color:var(--ink)">09:00 dan 01:00 gacha</b> ochiqmiz.</p>
+    <p class="lead" style="max-width:62ch;color:var(--muted);font-size:1.08rem">FOOOD CITY — bu oʻzgacha taʼm. Goʻsht qizigan tovada ezib pishiriladi, shuning uchun chetlari qirmizi va mazali boʻladi. <b style="color:var(--ink)">09:00 dan 01:00 gacha</b> ochiqmiz.</p>
 
     <div class="about-split">
       <div>
@@ -16,7 +16,7 @@ require __DIR__ . '/partials/header.php';
         <div class="stats" style="margin:22px 0 0">
           <div class="stat"><b>19.7K</b><span>Instagram obunachi</span></div>
           <div class="stat"><b>118</b><span>post va video</span></div>
-          <div class="stat"><b>09–01</b><span>har kuni ochiq</span></div>
+          <div class="stat"><b>09:00–01:00</b><span>ochiq</span></div>
         </div>
       </div>
       <div class="about-photos">
@@ -27,7 +27,7 @@ require __DIR__ . '/partials/header.php';
     </div>
 
     <div class="feat" style="margin-top:34px">
-      <div><i>🥩</i><b>Sifatli goʻsht</b><span>Har kuni yangi yetkazib beriladi</span></div>
+      <div><i>🥩</i><b>Sifatli goʻsht</b><span>Yangi yetkazib beriladi</span></div>
       <div><i>👨‍🍳</i><b>Ochiq oshxona</b><span>Tayyorlanishini koʻrib turasiz</span></div>
       <div><i>🛵</i><b>Tez kuryerlar</b><span>Xonqa boʻylab tez harakat</span></div>
       <div><i>📸</i><b>Instagramda</b><span>@fooodcity_official</span></div>

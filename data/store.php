@@ -64,15 +64,6 @@
             "image": "product_1792410303_2b5c2220.webp",
             "is_active": 1,
             "id": 22
-        },
-        {
-            "id": 23,
-            "name": "4 kishilik set",
-            "description": "4 ta burger, 4 ta fri va 4 ta ichimlik. Do‘stlar davrasi uchun.",
-            "price": 119000,
-            "category": "Setlar",
-            "image": "promo-city.jpg",
-            "is_active": 1
         }
     ],
     "admins": [
@@ -92,7 +83,7 @@
             "phone": "+998 94 671-90-09",
             "phone2": "+998 95 672-90-09",
             "address": "Xorazm, Xonqa, Uch paxta",
-            "hours": "Har kuni 09:00 - 01:00",
+            "hours": "09:00 – 01:00",
             "instagram": "https:\/\/www.instagram.com\/fooodcity_official",
             "map": "https:\/\/g.co\/kgs\/G2Lr1yE"
         }

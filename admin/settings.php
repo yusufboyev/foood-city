@@ -116,7 +116,7 @@ unset($_SESSION['flash']);
       <div class="form-group"><label for="p1">Telefon 1</label><input type="text" id="p1" name="phone" value="<?= e($site['phone']) ?>" required></div>
       <div class="form-group"><label for="p2">Telefon 2</label><input type="text" id="p2" name="phone2" value="<?= e($site['phone2']) ?>"></div>
       <div class="form-group"><label for="ad">Manzil</label><input type="text" id="ad" name="address" value="<?= e($site['address']) ?>" required></div>
-      <div class="form-group"><label for="hr">Ish vaqti</label><input type="text" id="hr" name="hours" value="<?= e($site['hours']) ?>"></div>
+      <div class="form-group"><label for="hr">Ish vaqti</label><input type="text" id="hr" name="hours" value="<?= e($site['hours']) ?>" placeholder="09:00 – 01:00"></div>
       <div class="form-group"><label for="ig">Instagram havolasi</label><input type="text" id="ig" name="instagram" value="<?= e($site['instagram']) ?>"></div>
       <div class="form-group"><label for="mp">Xarita havolasi</label><input type="text" id="mp" name="map" value="<?= e($site['map']) ?>"></div>
       <div class="form-actions"><button class="btn" type="submit">Saqlash</button></div>
@@ -137,6 +137,6 @@ unset($_SESSION['flash']);
     </form>
   </div>
   <script src="../assets/admin.js"></script>
-</body>
+<script src="../assets/language.js"></script>`n`</body>
 
 </html>

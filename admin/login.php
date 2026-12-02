@@ -44,6 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <p class="hint" style="text-align:center;margin-top:14px"><a href="../index.php">← Saytga qaytish</a></p>
     </form>
   </div>
-</body>
+<script src="../assets/language.js"></script>`n`</body>
 
 </html>

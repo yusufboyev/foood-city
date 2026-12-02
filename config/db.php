@@ -21,7 +21,7 @@ define('SHOP_NAME', $__site['name'] ?? 'FOOOD CITY');
 define('SHOP_PHONE', $__site['phone'] ?? '+998 94 671-90-09');
 define('SHOP_PHONE2', $__site['phone2'] ?? '+998 95 672-90-09');
 define('SHOP_ADDRESS', $__site['address'] ?? 'Xorazm, Xonqa, Uch paxta');
-define('SHOP_HOURS', $__site['hours'] ?? 'Har kuni 09:00 – 01:00');
+define('SHOP_HOURS', $__site['hours'] ?? '09:00 – 01:00');
 define('SHOP_INSTAGRAM', $__site['instagram'] ?? 'https://www.instagram.com/fooodcity_official');
 define('SHOP_MAP', $__site['map'] ?? 'https://g.co/kgs/G2Lr1yE');
 define('SHOP_SLOGAN', $__site['slogan'] ?? 'biz bilan o‘zgacha ta’mni his qilasiz');
@@ -96,7 +96,7 @@ function products_all(bool $onlyActive = false): array
         $list = array_values(array_filter($list, function ($p) {
             return !empty($p['is_active']);
         }));
-        $rank = ['Burger' => 0, 'Setlar' => 1, 'Garnir' => 2, 'Ichimliklar' => 3, 'Ichimlik' => 3, 'suv' => 3, 'Desert' => 4, 'Pitsa' => 5];
+        $rank = ['Burger' => 0, 'Garnir' => 1, 'Ichimliklar' => 2, 'Ichimlik' => 2, 'suv' => 2, 'Desert' => 3, 'Pitsa' => 4];
         usort($list, function ($a, $b) use ($rank) {
             $ra = $rank[$a['category']] ?? 99;
             $rb = $rank[$b['category']] ?? 99;

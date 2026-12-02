@@ -14,6 +14,7 @@ html { scroll-behavior: smooth; }
   --border2: rgba(255, 255, 255, .16);
   --red: #ff3b2f;
   --orange: #ff8a1f;
+  --cream: var(--ink); --navy: #180b07;
   --yellow: #ffc83d;
   --green: #42e07b;
   --grad: linear-gradient(135deg, #ffb02e, #ff7a18 45%, #ff3b2f);
@@ -185,6 +186,18 @@ h1 { letter-spacing: -.02em; }
 .login-card h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .login-card .sub { text-align: center; margin-bottom: 24px; }
 .login-card .btn { width: 100%; }
+
+/* stats bars */
+.bars { display:flex; align-items:flex-end; gap:10px; height:200px; padding:12px 4px 0; }
+.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:7px; height:100%; }
+.bar-col b { color:var(--yellow); font-size:.85rem; }
+.bar-col small { color:var(--muted); font-size:.7rem; white-space:nowrap; }
+.bar { width:100%; max-width:44px; border-radius:9px 9px 3px 3px; background:var(--grad); box-shadow:0 8px 20px rgba(255,90,30,.28); }
+.status-list { display:grid; gap:11px; }
+.status-row { display:grid; grid-template-columns:150px 1fr 40px; gap:11px; align-items:center; font-size:.88rem; }
+.status-row > span:last-child { text-align:right; color:var(--yellow); font-weight:800; }
+.track { height:9px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; }
+.fill { height:100%; border-radius:99px; background:var(--grad); }
 
 /* ===== Mobile ===== */
 @media (max-width: 760px) {

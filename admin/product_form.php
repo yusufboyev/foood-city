@@ -96,7 +96,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="text" id="c" name="category" list="cats" value="<?= e($product['category']) ?>">
                 <datalist id="cats">
                     <option value="Burger">
-                    <option value="Setlar">
                     <option value="Garnir">
                     <option value="Ichimliklar">
                     <option value="Desert">
@@ -117,6 +116,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
     </div>
     <script src="../assets/admin.js"></script>
-</body>
+<script src="../assets/language.js"></script>`n`</body>
 
 </html>

@@ -95,7 +95,9 @@ function ctx() {
   if (ac.state === 'suspended') { ac.resume(); }
 }
 function beep() {
-  if (!on || !ac) return;
+  if (!on) return;
+  ctx();
+  if (!ac) return;
   [0, .25, .5].forEach(function (t) {
     var o = ac.createOscillator(), g = ac.createGain();
     o.frequency.value = 880; g.gain.value = .2; o.connect(g); g.connect(ac.destination);
@@ -103,6 +105,7 @@ function beep() {
   });
 }
 label();
+if (on) { try { ctx(); } catch (e) {} }
 sb.onclick = function () {
   on = !on;
   try { localStorage.setItem('snd', on ? '1' : '0'); } catch (e) {}
@@ -138,5 +141,5 @@ document.addEventListener('submit', function (e) {
     .catch(function () { location.reload(); });
 });
 </script>
-</body>
+<script src="../assets/language.js"></script>`n`</body>
 </html>

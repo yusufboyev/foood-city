@@ -2,7 +2,6 @@
 $nav = [
   'index.php' => ['home', 'Bosh sahifa'],
   'menu.php' => ['menu', 'Menyu'],
-  'index.php#ch-promo' => ['promo', 'Aksiyalar'],
   'about.php' => ['about', 'Biz haqimizda'],
   'contact.php' => ['contact', 'Aloqa'],
 ];
@@ -29,17 +28,6 @@ $tel = preg_replace('/[^+\d]/', '', SHOP_PHONE);
   <div id="prog"></div>
   <div id="glow" aria-hidden="true"></div>
   <div id="float" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <div class="wrap">
-      <div class="tb-left">🕒 <b><?= e(SHOP_HOURS) ?></b><span class="dot">•</span>📍 <?= e(SHOP_ADDRESS) ?></div>
-      <div class="tb-right">
-        <a href="tel:<?= e($tel) ?>">📞 <?= e(SHOP_PHONE) ?></a>
-        <span class="dot">•</span>
-        <a href="<?= e(SHOP_INSTAGRAM) ?>" target="_blank" rel="noopener">📸 fooodcity_official</a>
-      </div>
-    </div>
-  </div>
 
   <?php if (!shop_is_open()): ?>
     <div class="closed-banner">🔴 Doʻkon hozircha vaqtinchalik yopiq — buyurtma qabul qilinmaydi. Kuting, tez orada ochilamiz! 🍔</div>
