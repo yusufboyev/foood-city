@@ -24,7 +24,7 @@ $tel = preg_replace('/[^+\d]/', '', SHOP_PHONE);
 
 <body data-page="<?= e($page) ?>" data-shop-name="<?= e(SHOP_NAME) ?>" data-phone="<?= e(SHOP_PHONE) ?>" data-address="<?= e(SHOP_ADDRESS) ?>" data-hours="<?= e(SHOP_HOURS) ?>">
 
-  <div id="pre"><span class="pre-flame">🍔</span><span class="pre-word">FOOOD <span>CITY</span></span><span class="pre-bar"><i></i></span></div>
+  <div id="pre"><img class="pre-flame" src="uploads/logo-round.png" alt="FOOOD CITY"><span class="pre-word">FOOOD <span>CITY</span></span><span class="pre-bar"><i></i></span></div>
   <div id="glow" aria-hidden="true"></div>
   <div id="float" aria-hidden="true"></div>
 

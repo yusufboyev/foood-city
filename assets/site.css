@@ -59,6 +59,7 @@ a { color: var(--orange); text-decoration: none; }
 }
 #pre.off { opacity: 0; visibility: hidden; }
 #pre .pre-flame { font-size: 3.4rem; filter: drop-shadow(0 0 26px rgba(255, 122, 24, .55)); animation: pop 1s ease-in-out infinite alternate; }
+img.pre-flame { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 176, 46, .55); }
 #pre .pre-word { font-weight: 900; letter-spacing: 6px; font-size: 1.15rem; }
 #pre .pre-word span { color: var(--orange); }
 #pre .pre-bar { width: 190px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
