@@ -18,7 +18,7 @@ $tel = preg_replace('/[^+\d]/', '', SHOP_PHONE);
   <title><?= e($pageTitle ?? SHOP_NAME) ?></title>
   <meta name="description" content="<?= e(SHOP_NAME) ?> — <?= e(SHOP_SLOGAN) ?>. <?= e(SHOP_HOURS) ?>. Buyurtma: <?= e(SHOP_PHONE) ?>">
   <meta name="theme-color" content="#0b0908">
-  <link rel="icon" href="uploads/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="uploads/logo-round.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css?v=20261202a">
 </head>
 
@@ -34,7 +34,7 @@ $tel = preg_replace('/[^+\d]/', '', SHOP_PHONE);
 
   <header class="hud site-header">
     <a class="logo" href="index.php" aria-label="FOOOD CITY bosh sahifa">
-      <img class="logo-img" src="uploads/logo.jpg" alt="FOOOD CITY" width="46" height="46">
+      <img class="logo-img" src="uploads/logo-round.png" alt="FOOOD CITY" width="46" height="46">
       <span class="logo-txt"><b>FOOOD CITY</b><span>Burger • Xonqa</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Menyu">☰</button>

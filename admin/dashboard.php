@@ -70,7 +70,7 @@ $activeCnt = count(array_filter($products, fn($p) => !empty($p['is_active'])));
 <body class="admin-body">
   <header class="admin-header">
     <div class="nav">
-      <a href="dashboard.php" class="logo"><img class="logo-img" src="../uploads/logo.jpg" alt="FOOOD CITY" width="40" height="40">FOOOD <span>ADMIN</span></a>
+      <a href="dashboard.php" class="logo"><img class="logo-img" src="../uploads/logo-round.png" alt="FOOOD CITY" width="40" height="40">FOOOD <span>ADMIN</span></a>
       <div>
         <span class="admin-badge">Salom, <b><?= e($_SESSION['admin_name'] ?? 'admin') ?></b></span>
         <a class="btn-logout" href="../index.php" target="_blank">Sayt ↗</a>
