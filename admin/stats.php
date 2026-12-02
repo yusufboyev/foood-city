@@ -96,6 +96,7 @@ $labels = ['new' => '🆕 Yangi', 'accepted' => '✅ Qabul qilindi', 'delivering
       </div>
     </div>
   </div>
-<script src="../assets/language.js"></script>`n`</body>
+<script src="../assets/language.js"></script>
+`</body>
 
 </html>

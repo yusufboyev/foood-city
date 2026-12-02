@@ -176,51 +176,8 @@ $activeCnt = count(array_filter($products, fn($p) => !empty($p['is_active'])));
       </table>
     </div>
   </div>
-<script>
-(function () {
-  var sb = document.getElementById("snd");
-  if (!sb) return;
-  var on = false, ac = null, last = null;
-  try { on = localStorage.getItem("snd") === "1"; } catch (e) {}
-  function label() { sb.textContent = on ? "🔔 Ovoz yoqilgan (o‘chirish uchun bosing)" : "🔔 Yangi buyurtma ovozini yoqish"; }
-  function ctx() {
-    try {
-      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); }
-      if (ac.state === "suspended") { ac.resume(); }
-    } catch (e) {}
-  }
-  function beep() {
-    if (!on) return; ctx();
-    if (!ac) return;
-    [0, .25, .5].forEach(function (t) {
-      var o = ac.createOscillator(), g = ac.createGain();
-      o.frequency.value = 880; g.gain.value = .2; o.connect(g); g.connect(ac.destination);
-      o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .15);
-    });
-  }
-  label();
-  if (on) { try { ctx(); } catch (e) {} }
-  sb.onclick = function () {
-    on = !on;
-    try { localStorage.setItem("snd", on ? "1" : "0"); } catch (e) {}
-    if (on) { ctx(); beep(); }
-    label();
-  };
-  document.addEventListener("click", function () { if (on) ctx(); });
-  function check() {
-    fetch("orders_poll.php", { cache: "no-store", credentials: "same-origin" })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var n = +d.new || 0;
-        if (last !== null && n > last) beep();
-        last = n;
-      }).catch(function () {});
-  }
-  check();
-  setInterval(check, 8000);
-})();
-</script>
-<script src="../assets/language.js"></script>
-`</body>
+  <script src="../assets/admin-notifications.js?v=1"></script>
+  <script src="../assets/language.js"></script>
+</body>
 
 </html>

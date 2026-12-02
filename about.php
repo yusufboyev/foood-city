@@ -19,11 +19,6 @@ require __DIR__ . '/partials/header.php';
           <div class="stat"><b>09:00–01:00</b><span>ochiq</span></div>
         </div>
       </div>
-      <div class="about-photos">
-        <img src="uploads/promo-bites.jpg" alt="FOOOD CITY burger" loading="lazy">
-        <img src="uploads/promo-city.jpg" alt="Doʻstlar bilan FOOOD CITY" loading="lazy">
-        <img src="uploads/promo-2.jpg" alt="Choy va shirinliklar" loading="lazy">
-      </div>
     </div>
 
     <div class="feat" style="margin-top:34px">

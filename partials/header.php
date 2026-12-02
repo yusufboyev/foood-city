@@ -25,7 +25,6 @@ $tel = preg_replace('/[^+\d]/', '', SHOP_PHONE);
 <body data-page="<?= e($page) ?>" data-shop-name="<?= e(SHOP_NAME) ?>" data-phone="<?= e(SHOP_PHONE) ?>" data-address="<?= e(SHOP_ADDRESS) ?>" data-hours="<?= e(SHOP_HOURS) ?>">
 
   <div id="pre"><span class="pre-flame">🍔</span><span class="pre-word">FOOOD <span>CITY</span></span><span class="pre-bar"><i></i></span></div>
-  <div id="prog"></div>
   <div id="glow" aria-hidden="true"></div>
   <div id="float" aria-hidden="true"></div>
 
@@ -33,7 +32,7 @@ $tel = preg_replace('/[^+\d]/', '', SHOP_PHONE);
     <div class="closed-banner">🔴 Doʻkon hozircha vaqtinchalik yopiq — buyurtma qabul qilinmaydi. Kuting, tez orada ochilamiz! 🍔</div>
   <?php endif; ?>
 
-  <header class="hud">
+  <header class="hud site-header">
     <a class="logo" href="index.php" aria-label="FOOOD CITY bosh sahifa">
       <span class="logo-badge"><span><b>FOOOD<br>CITY</b><i>🍔</i></span></span>
       <span class="logo-txt"><b>FOOOD CITY</b><span>Burger • Xonqa</span></span>

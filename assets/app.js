@@ -9,10 +9,9 @@
   setTimeout(hidePre, 2500);
 
   // Skroll chizig'i va tepaga tugmasi
-  var prog = $('#prog'), topB = $('#top');
+  var topB = $('#top');
   function sc() {
-    var h = document.documentElement, m = h.scrollHeight - h.clientHeight;
-    prog.style.width = (m > 0 ? h.scrollTop / m * 100 : 0) + '%';
+    var h = document.documentElement;
     topB.classList.toggle('on', h.scrollTop > 500);
   }
   addEventListener('scroll', sc, { passive: true }); sc();

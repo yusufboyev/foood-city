@@ -137,6 +137,7 @@ unset($_SESSION['flash']);
     </form>
   </div>
   <script src="../assets/admin.js"></script>
-<script src="../assets/language.js"></script>`n`</body>
+<script src="../assets/language.js"></script>
+`</body>
 
 </html>

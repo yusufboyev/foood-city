@@ -86,43 +86,13 @@ function act_form(int $id, string $action, string $label, string $class, string 
   </div>
 </div>
 <script>
-var on = false, ac = null, last = <?= (int)$cnt['new'] ?>;
-try { on = localStorage.getItem('snd') === '1'; } catch (e) {}
-var sb = document.getElementById('snd');
-function label() { sb.textContent = on ? '🔔 Ovoz yoqilgan (o\u2018chirish uchun bosing)' : '🔔 Yangi buyurtma ovozini yoqish'; }
-function ctx() {
-  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); }
-  if (ac.state === 'suspended') { ac.resume(); }
-}
-function beep() {
-  if (!on) return;
-  ctx();
-  if (!ac) return;
-  [0, .25, .5].forEach(function (t) {
-    var o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.value = 880; g.gain.value = .2; o.connect(g); g.connect(ac.destination);
-    o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .15);
-  });
-}
-label();
-if (on) { try { ctx(); } catch (e) {} }
-sb.onclick = function () {
-  on = !on;
-  try { localStorage.setItem('snd', on ? '1' : '0'); } catch (e) {}
-  if (on) { ctx(); beep(); }
-  label();
-};
-// Sahifa qo'lda yangilangan bo'lsa ham, birinchi bosishda ovoz tiklanadi
-document.addEventListener('click', function () { if (on) ctx(); });
-
 // Sahifadagi ro'yxatni yangilash (sahifani qayta yuklamasdan)
 function refresh(html) {
   var nl = new DOMParser().parseFromString(html, 'text/html').getElementById('live');
   if (!nl) return false;
   var n = +nl.dataset.new, cur = document.getElementById('live');
   cur.innerHTML = nl.innerHTML; cur.dataset.new = n;
-  if (n > last) beep();
-  last = n; document.title = (n ? '(' + n + ') ' : '') + 'Buyurtmalar';
+  document.title = (n ? '(' + n + ') ' : '') + 'Buyurtmalar';
   return true;
 }
 // Har 8 soniyada yangi buyurtmani tekshiradi
@@ -130,7 +100,7 @@ setInterval(function () {
   fetch('orders.php', { cache: 'no-store', credentials: 'same-origin' })
     .then(function (r) { return r.text(); }).then(refresh).catch(function () {});
 }, 8000);
-// Tugmalar (qabul qilish, yetkazildi, o'chirish) sahifani yangilamasdan ishlaydi — ovoz o'chmaydi
+// Tugmalar (qabul qilish, yetkazildi, o'chirish) sahifani yangilamasdan ishlaydi
 document.addEventListener('submit', function (e) {
   var f = e.target;
   if (e.defaultPrevented || !f.closest || !f.closest('#live')) return;
@@ -141,5 +111,7 @@ document.addEventListener('submit', function (e) {
     .catch(function () { location.reload(); });
 });
 </script>
-<script src="../assets/language.js"></script>`n`</body>
+<script src="../assets/admin-notifications.js?v=1"></script>
+<script src="../assets/language.js"></script>
+`</body>
 </html>

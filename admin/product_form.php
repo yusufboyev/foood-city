@@ -116,6 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
     </div>
     <script src="../assets/admin.js"></script>
-<script src="../assets/language.js"></script>`n`</body>
+<script src="../assets/language.js"></script>
+`</body>
 
 </html>

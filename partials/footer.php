@@ -27,6 +27,7 @@
   <button id="top" aria-label="Tepaga">↑</button>
 
   <script src="assets/app.js?v=20261202a"></script>
+  <script src="assets/language.js"></script>
 </body>
 
 </html>

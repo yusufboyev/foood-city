@@ -44,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <button class="btn" type="submit">Saqlash</button>
     </form>
   </div>
-<script src="../assets/language.js"></script>`n`</body>
+<script src="../assets/language.js"></script>
+`</body>
 
 </html>

@@ -10,6 +10,7 @@
   --card2: #211b18;
   --ink: #f8f1ea;
   --muted: #b8a89d;
+  --cream: var(--ink); --navy: #180b07; --border: var(--line);
   --line: rgba(255, 255, 255, .09);
   --line2: rgba(255, 255, 255, .16);
   --red: #ff3b2f;
