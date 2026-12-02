@@ -25,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parolni almashtirish</title>
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/theme.css?v=2">
+  <link rel="stylesheet" href="../assets/style.css?v=20261202b">
+  <link rel="stylesheet" href="../assets/theme.css?v=20261202b">
 </head>
 
 <body class="admin-body">

@@ -8,15 +8,24 @@ define('STORE_FILE', __DIR__ . '/../data/store.php');
 define('UPLOAD_DIR', __DIR__ . '/../uploads/');
 define('STORE_GUARD', "<?php http_response_code(404); exit; ?>\n"); // fayl brauzerda ochilmasin
 
-// ===== Sayt ma'lumotlari (shu yerda o'zgartiring) =====
-define('SHOP_NAME', 'FOOOD CITY');
-define('SHOP_PHONE', '+998 94 671-90-09');
-define('SHOP_PHONE2', '+998 95 672-90-09');
-define('SHOP_ADDRESS', 'Xorazm, Xonqa, uch paxta');
-define('SHOP_HOURS', 'ish vaqti 09:00 dan 01:00 gacha');
-define('SHOP_INSTAGRAM', 'https://www.instagram.com/fooodcity_official');
-define('SHOP_MAP', 'https://g.co/kgs/G2Lr1yE');
-define('SHOP_SLOGAN', 'biz bilan oʻzgacha tamnni xis qilasiz');
+// ===== Sayt ma'lumotlari (admin → Sozlamalar orqali o'zgartiriladi) =====
+$__site = [];
+if (is_file(STORE_FILE)) {
+    $__raw = (string)file_get_contents(STORE_FILE);
+    $__data = json_decode(substr($__raw, strlen(STORE_GUARD)), true);
+    if (is_array($__data) && isset($__data['settings']['site']) && is_array($__data['settings']['site'])) {
+        $__site = $__data['settings']['site'];
+    }
+}
+define('SHOP_NAME', $__site['name'] ?? 'FOOOD CITY');
+define('SHOP_PHONE', $__site['phone'] ?? '+998 94 671-90-09');
+define('SHOP_PHONE2', $__site['phone2'] ?? '+998 95 672-90-09');
+define('SHOP_ADDRESS', $__site['address'] ?? 'Xorazm, Xonqa, Uch paxta');
+define('SHOP_HOURS', $__site['hours'] ?? 'Har kuni 09:00 – 01:00');
+define('SHOP_INSTAGRAM', $__site['instagram'] ?? 'https://www.instagram.com/fooodcity_official');
+define('SHOP_MAP', $__site['map'] ?? 'https://g.co/kgs/G2Lr1yE');
+define('SHOP_SLOGAN', $__site['slogan'] ?? 'biz bilan o‘zgacha ta’mni his qilasiz');
+unset($__site, $__raw, $__data);
 
 // ===== Ma'lumotlar ombori =====
 function store_default(): array
@@ -87,8 +96,11 @@ function products_all(bool $onlyActive = false): array
         $list = array_values(array_filter($list, function ($p) {
             return !empty($p['is_active']);
         }));
-        usort($list, function ($a, $b) {
-            return [$a['category'], $a['name']] <=> [$b['category'], $b['name']];
+        $rank = ['Burger' => 0, 'Setlar' => 1, 'Garnir' => 2, 'Ichimliklar' => 3, 'Ichimlik' => 3, 'suv' => 3, 'Desert' => 4, 'Pitsa' => 5];
+        usort($list, function ($a, $b) use ($rank) {
+            $ra = $rank[$a['category']] ?? 99;
+            $rb = $rank[$b['category']] ?? 99;
+            return [$ra, $a['name']] <=> [$rb, $b['name']];
         });
     } else {
         usort($list, function ($a, $b) {
@@ -212,7 +224,7 @@ function product_img(array $p, string $prefix = ''): string
     if (!empty($p['image']) && file_exists(UPLOAD_DIR . $p['image'])) {
         return $prefix . 'uploads/' . rawurlencode($p['image']);
     }
-    $map = ['Garnir' => 'fries', 'Ichimlik' => 'drink'];
+    $map = ['Garnir' => 'fries', 'Ichimlik' => 'drink', 'Ichimliklar' => 'drink', 'Setlar' => 'burger'];
     return $prefix . 'assets/img/' . ($map[$p['category'] ?? ''] ?? 'burger') . '.svg';
 }
 
@@ -306,6 +318,9 @@ function hero_img(): string
     $f = (string)setting_get('hero_image', '');
     if ($f !== '' && file_exists(UPLOAD_DIR . $f)) {
         return 'uploads/' . rawurlencode($f);
+    }
+    if (file_exists(UPLOAD_DIR . 'hero.webp')) {
+        return 'uploads/hero.webp';
     }
     return 'assets/img/burger.svg';
 }

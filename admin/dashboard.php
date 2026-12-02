@@ -38,6 +38,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'shop_
 $products = products_all();
 $flash = $_SESSION['flash'] ?? '';
 unset($_SESSION['flash']);
+
+$allOrders = store_load()['orders'] ?? [];
+$rev = 0;
+$todayCnt = 0;
+$newCnt = 0;
+foreach ($allOrders as $o) {
+  if (($o['status'] ?? 'new') !== 'cancel') {
+    $rev += (float)($o['total'] ?? 0);
+  }
+  if (substr((string)($o['created'] ?? ''), 0, 10) === date('Y-m-d')) {
+    $todayCnt++;
+  }
+  if (($o['status'] ?? 'new') === 'new') {
+    $newCnt++;
+  }
+}
+$activeCnt = count(array_filter($products, fn($p) => !empty($p['is_active'])));
 ?>
 <!DOCTYPE html>
 <html lang="uz">
@@ -45,9 +62,9 @@ unset($_SESSION['flash']);
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin panel</title>
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/theme.css?v=2">
+  <title>Admin panel – <?= e(SHOP_NAME) ?></title>
+  <link rel="stylesheet" href="../assets/style.css?v=20261202b">
+  <link rel="stylesheet" href="../assets/theme.css?v=20261202b">
 </head>
 
 <body class="admin-body">
@@ -56,53 +73,38 @@ unset($_SESSION['flash']);
       <a href="dashboard.php" class="logo">FOOOD <span>ADMIN</span></a>
       <div>
         <span class="admin-badge">Salom, <b><?= e($_SESSION['admin_name'] ?? 'admin') ?></b></span>
-        &nbsp; <a class="btn-logout" href="../index.php" target="_blank">Sayt</a>
-        <a class="btn-logout" href="settings.php">Bosh sahifa rasmi</a>
+        <a class="btn-logout" href="../index.php" target="_blank">Sayt ↗</a>
         <a class="btn-logout" href="orders.php">Buyurtmalar<?php $nn = orders_new_count();
                                                             if ($nn) {
                                                               echo ' <b style="color:var(--yellow)">(' . $nn . ' yangi)</b>';
                                                             } ?></a>
+        <a class="btn-logout" href="settings.php">Sozlamalar</a>
         <a class="btn-logout" href="password.php">Parol</a>
         <a class="btn-logout" href="logout.php">Chiqish</a>
       </div>
     </div>
   </header>
   <div class="admin-container">
-    <?php
-    $allOrders = store_load()['orders'] ?? [];
-    $rev = 0;
-    $todayCnt = 0;
-    $newCnt = 0;
-    foreach ($allOrders as $o) {
-      if (($o['status'] ?? 'new') !== 'cancel') {
-        $rev += (float)($o['total'] ?? 0);
-      }
-      if (substr((string)($o['created'] ?? ''), 0, 10) === date('Y-m-d')) {
-        $todayCnt++;
-      }
-      if (($o['status'] ?? 'new') === 'new') {
-        $newCnt++;
-      }
-    }
-    ?>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0">
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center">
-        <b style="display:block;font-size:1.6rem;color:var(--orange)"><?= count($allOrders) ?></b>
-        <span style="color:var(--muted);font-size:.85rem">jami buyurtma</span>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <b><?= count($allOrders) ?></b>
+        <span>jami buyurtma</span>
       </div>
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center">
-        <b style="display:block;font-size:1.6rem;color:var(--yellow)"><?= $newCnt ?></b>
-        <span style="color:var(--muted);font-size:.85rem">yangi (holat: new)</span>
+      <div class="stat-card">
+        <b><?= $newCnt ?></b>
+        <span>yangi buyurtma</span>
       </div>
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center">
-        <b style="display:block;font-size:1.6rem;color:var(--orange)"><?= $todayCnt ?></b>
-        <span style="color:var(--muted);font-size:.85rem">bugun</span>
+      <div class="stat-card">
+        <b><?= $todayCnt ?></b>
+        <span>bugungi buyurtma</span>
       </div>
-      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center">
-        <b style="display:block;font-size:1.4rem;color:var(--yellow)"><?= e(number_format($rev)) ?></b>
-        <span style="color:var(--muted);font-size:.85rem">soʻm daromad</span>
+      <div class="stat-card">
+        <b><?= e(number_format($rev)) ?></b>
+        <span>soʻm daromad</span>
       </div>
     </div>
+
     <div class="admin-top">
       <h1>Mahsulotlar (<?= count($products) ?>)</h1>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
@@ -110,18 +112,22 @@ unset($_SESSION['flash']);
           <span class="shop-pill <?= shop_is_open() ? 'open' : 'closed' ?>">
             <?= shop_is_open() ? '🟢 Doʻkon ochiq' : '🔴 Doʻkon yopiq' ?>
           </span>
-          <form method="post" style="display:inline">
+          <form method="post" style="display:inline;margin:0">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="shop_toggle">
             <button class="btn-sm <?= shop_is_open() ? 'btn-del' : 'btn-edit' ?>" type="submit">
-              <?= shop_is_open() ? 'Doʻkoni YOPISH' : 'Doʻkoni OCHISH' ?>
+              <?= shop_is_open() ? 'Doʻkonni YOPISH' : 'Doʻkonni OCHISH' ?>
             </button>
           </form>
         </span>
         <a class="btn" href="product_form.php">+ Yangi mahsulot</a>
       </div>
     </div>
+
+    <p class="hint" style="margin:-8px 0 18px">Faol mahsulotlar: <b style="color:var(--ink)"><?= $activeCnt ?></b> / <?= count($products) ?> · Doʻkon holati avtomatik: <?= e(SHOP_HOURS) ?></p>
+
     <?php if ($flash): ?><div class="flash"><?= e($flash) ?></div><?php endif; ?>
+
     <div class="table-wrap">
       <table class="admin-table">
         <thead>

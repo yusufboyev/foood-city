@@ -1,15 +1,32 @@
-  </div>
-
   <footer class="site-footer">
-    © <?= date('Y') ?> <b>FOOOD CITY</b> 🍔 · <?= e(SHOP_HOURS) ?> ·
-    <a href="tel:<?= e(preg_replace('/[^+\d]/', '', SHOP_PHONE)) ?>"><?= e(SHOP_PHONE) ?></a> ·
-    <a href="tel:<?= e(preg_replace('/[^+\d]/', '', SHOP_PHONE2)) ?>"><?= e(SHOP_PHONE2) ?></a> ·
-    <a href="<?= e(SHOP_INSTAGRAM) ?>" target="_blank" rel="noopener">📸 fooodcity_official</a>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-badge"><span><b>FOOOD<br>CITY</b><i>🍔</i></span></span>
+          <b>FOOOD CITY</b>
+        </div>
+        <p>Xonqadagi olovli burgerlar. Har bir buyurtma siz kelganda yangi tayyorlanadi.</p>
+        <p style="margin-top:10px"><a href="<?= e(SHOP_INSTAGRAM) ?>" target="_blank" rel="noopener">📸 @fooodcity_official</a></p>
+      </div>
+      <div>
+        <h5>Aloqa</h5>
+        <p><a href="tel:<?= e(preg_replace('/[^+\d]/', '', SHOP_PHONE)) ?>"><?= e(SHOP_PHONE) ?></a></p>
+        <p><a href="tel:<?= e(preg_replace('/[^+\d]/', '', SHOP_PHONE2)) ?>"><?= e(SHOP_PHONE2) ?></a></p>
+        <p>📍 <?= e(SHOP_ADDRESS) ?></p>
+        <p><a href="<?= e(SHOP_MAP) ?>" target="_blank" rel="noopener">Xaritada koʻrish →</a></p>
+      </div>
+      <div>
+        <h5>Ish vaqti</h5>
+        <p><?= e(SHOP_HOURS) ?></p>
+        <p style="margin-top:10px"><a href="menu.php">Menyu</a> · <a href="order.php">Savat</a> · <a href="about.php">Biz haqimizda</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© <?= date('Y') ?> <b><?= e(SHOP_NAME) ?></b> 🍔 · Barcha huquqlar himoyalangan</div>
   </footer>
 
   <button id="top" aria-label="Tepaga">↑</button>
 
-  <script src="assets/app.js"></script>
+  <script src="assets/app.js?v=20261202a"></script>
 </body>
 
 </html>

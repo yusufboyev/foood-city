@@ -1,10 +1,10 @@
 <?php http_response_code(404); exit; ?>
 {
-    "next_id": 23,
+    "next_id": 24,
     "products": [
         {
             "name": "Smash Burger Klassik",
-            "description": "Ikki dona goʻsht kotleti, cheddar, pomidor, salat, maxfiy sous",
+            "description": "Ikki qatlam go‘sht, cheddar pishloq, pomidor, salat va maxfiy sous.",
             "price": 45000,
             "category": "Burger",
             "image": "product_1792410303_2b5c2220.webp",
@@ -13,25 +13,25 @@
         },
         {
             "name": "Double Cheese Smash",
-            "description": "Qoʻsh goʻsht, eritilgan cheddar, karamelizatsiyalangan piyoz",
+            "description": "Qo‘sh go‘sht, eritilgan cheddar va karamellangan piyoz.",
             "price": 62000,
             "category": "Burger",
-            "image": "product_1792410409_0de27620.webp",
+            "image": "product_1792410303_2b5c2220.webp",
             "is_active": 1,
             "id": 16
         },
         {
             "name": "Chicken Smash",
-            "description": "Qovurilgan tovuq filesi, mayonez, bodring, kunjutli non",
+            "description": "Tovuq filesi, salat, bodring va mayonezli sous.",
             "price": 30000,
             "category": "Burger",
-            "image": "product_1792410453_029cea3c.webp",
+            "image": "product_1792410303_2b5c2220.webp",
             "is_active": 1,
             "id": 17
         },
         {
             "name": "Kartoshka Fri",
-            "description": "Oltin rangda, crispy kartoshka",
+            "description": "Tashqarisi qarsildoq, ichi yumshoq oltin kartoshka.",
             "price": 18000,
             "category": "Garnir",
             "image": "product_1792410744_a8a22a63.webp",
@@ -40,39 +40,39 @@
         },
         {
             "name": "Kola 0,5 l",
-            "description": "Sovutilgan ichimlik",
+            "description": "Muzdek sovutilgan klassik kola.",
             "price": 12000,
-            "category": "suv",
-            "image": "product_1792412135_446a9190.webp",
+            "category": "Ichimliklar",
+            "image": "product_1792412110_555743f5.webp",
             "is_active": 1,
             "id": 19
         },
         {
-            "name": "kartoshka firi",
-            "description": "Oltin rangda, crispy kartoshka",
-            "price": 18000,
-            "category": "Garnir",
-            "image": "product_1792410859_d47d43f0.webp",
-            "is_active": 1,
-            "id": 20
-        },
-        {
-            "name": "kola 1 l",
-            "description": "gazli ichimlik",
+            "name": "Kola 1 l",
+            "description": "Katta stol uchun muzdek kola.",
             "price": 15000,
-            "category": "suv",
+            "category": "Ichimliklar",
             "image": "product_1792412110_555743f5.webp",
             "is_active": 1,
             "id": 21
         },
         {
-            "name": "Burger",
-            "description": "Juda mazali",
+            "name": "FOOOD CITY Burger",
+            "description": "Bizning imzo burgerimiz: ikki go‘sht, pishloq va maxfiy sous.",
             "price": 50000,
             "category": "Burger",
-            "image": "product_1793364188_52ec6809.webp",
+            "image": "product_1792410303_2b5c2220.webp",
             "is_active": 1,
             "id": 22
+        },
+        {
+            "id": 23,
+            "name": "4 kishilik set",
+            "description": "4 ta burger, 4 ta fri va 4 ta ichimlik. Do‘stlar davrasi uchun.",
+            "price": 119000,
+            "category": "Setlar",
+            "image": "promo-city.jpg",
+            "is_active": 1
         }
     ],
     "admins": [
@@ -84,7 +84,17 @@
     "orders": [],
     "next_order_id": 17,
     "settings": {
-        "hero_image": "",
-        "shop_open": "1"
+        "hero_image": "hero.webp",
+        "shop_open": "1",
+        "site": {
+            "name": "FOOOD CITY",
+            "slogan": "biz bilan o'zgacha ta'mni his qilasiz",
+            "phone": "+998 94 671-90-09",
+            "phone2": "+998 95 672-90-09",
+            "address": "Xorazm, Xonqa, Uch paxta",
+            "hours": "Har kuni 09:00 - 01:00",
+            "instagram": "https:\/\/www.instagram.com\/fooodcity_official",
+            "map": "https:\/\/g.co\/kgs\/G2Lr1yE"
+        }
     }
 }

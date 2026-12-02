@@ -7,10 +7,10 @@ $tel2 = preg_replace('/[^+\d]/', '', SHOP_PHONE2);
 require __DIR__ . '/partials/header.php';
 ?>
 <div class="wrap">
-  <section id="ch-contact">
+  <section id="ch-contact" style="padding-top:44px">
     <span class="tag">Biz shu yerdamiz</span>
-    <h1 class="section-title"><span>Aloqa</span></h1>
-    <p class="sub">Buyurtma berish uchun qoʻngʻiroq qiling 📞</p>
+    <h1 class="section-title" style="margin-top:14px"><span>Aloqa</span></h1>
+    <p class="sub">Buyurtma berish uchun qoʻngʻiroq qiling yoki Instagramda yozing 📞</p>
     <div class="contact-grid">
       <div class="contact-item">
         <div class="ico">📞</div>
@@ -33,12 +33,12 @@ require __DIR__ . '/partials/header.php';
       <div class="contact-item">
         <div class="ico">📸</div>
         <h4>Instagram</h4>
-        <p><a href="<?= e(SHOP_INSTAGRAM) ?>" target="_blank" rel="noopener">fooodcity_official</a></p>
+        <p><a href="<?= e(SHOP_INSTAGRAM) ?>" target="_blank" rel="noopener">@fooodcity_official</a></p>
       </div>
     </div>
-    <div class="btn-row" style="margin-bottom:40px">
+    <div class="btn-row" style="margin:26px 0 40px">
       <a class="btn" href="tel:<?= e($tel) ?>">Qoʻngʻiroq qilish</a>
-      <a class="btn btn-ghost" href="order.php">Buyurtma berish</a>
+      <a class="btn btn-ghost" href="order.php">Savatga oʻtish</a>
     </div>
   </section>
 </div>

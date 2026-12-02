@@ -76,8 +76,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $id > 0 ? 'Mahsulotni tahrirlash' : 'Yangi mahsulot' ?></title>
-    <link rel="stylesheet" href="../assets/style.css">
-    <link rel="stylesheet" href="../assets/theme.css?v=2">
+    <link rel="stylesheet" href="../assets/style.css?v=20261202b">
+    <link rel="stylesheet" href="../assets/theme.css?v=20261202b">
 </head>
 
 <body class="admin-body">
@@ -96,8 +96,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="text" id="c" name="category" list="cats" value="<?= e($product['category']) ?>">
                 <datalist id="cats">
                     <option value="Burger">
+                    <option value="Setlar">
                     <option value="Garnir">
-                    <option value="Ichimlik">
+                    <option value="Ichimliklar">
                     <option value="Desert">
                 </datalist>
             </div>
